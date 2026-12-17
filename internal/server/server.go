@@ -51,7 +51,7 @@ func New(cfg *config.Config, pool *pgxpool.Pool, st *storage.Client) *Server {
 	gin.SetMode(gin.ReleaseMode)
 
 	engine := gin.New()
-	engine.Use(gin.Recovery())
+	engine.Use(gin.Recovery(), pwaCORS)
 
 	// WebAuthn 配置
 	wconfig := &webauthn.Config{
